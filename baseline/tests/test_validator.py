@@ -113,7 +113,7 @@ class EndToEndTest(unittest.TestCase):
         from instance import generate
         from run import solve
         inst = generate("small", 2)
-        sol, info = solve(inst, rounds=20, verbose=False)
+        sol, info = solve(inst, rounds=20, verbose=False, engine="py")
         rep = validate(inst, sol)
         self.assertTrue(rep["valid"], rep["violation_counts"])
 

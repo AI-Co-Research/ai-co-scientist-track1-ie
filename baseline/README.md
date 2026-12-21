@@ -8,13 +8,13 @@
 ```bash
 cd baseline
 python3 instance.py --all --out instances        # 합성 인스턴스 9 개 (규모별 3 개, 결정적 시드)
-python3 run.py instances/small_*.json            # 배정 → 배선 → 검증, results/ 에 해와 runs.jsonl
+(cd router_rs && cargo build --release)          # 배선 Rust 워커 빌드 (처음 한 번)
+python3 run.py instances/*.json                 # 배정 → 배선 → 검증, results/ 에 해와 runs.jsonl
 python3 validator.py instances/small_1.json results/small_1.sol.json   # 해 단독 검증
 python3 -m unittest discover -s tests -v          # 검증기 변이 시험 + Python/Rust 동일성 시험
 
-# 배선 Rust 워커 (large 는 사실상 필수)
-(cd router_rs && cargo build --release)
-python3 run.py instances/*.json --engine rust
+# Python 기준 구현으로 배선 (작은 인스턴스 대조용, large 는 15 분 넘게 걸린다)
+python3 run.py instances/small_*.json --engine py
 ```
 
 `results/runs.jsonl` 에는 실행마다 솔버 이름, 목적함수, 위반 수, 시간이 한 줄씩 쌓인다 (AI 활용보고서·실행 기록용).
@@ -53,7 +53,7 @@ python3 run.py instances/*.json --engine rust
 
 ## 현재 결과
 
-`python3 run.py instances/*.json --engine rust` (macOS 10코어, 2026-12-21). 합성 인스턴스 기준이다.
+`python3 run.py instances/*.json` (기본 엔진 rust) (macOS 10코어, 2026-12-21). 합성 인스턴스 기준이다.
 
 | 인스턴스 | 유효 | 배선 net | 목적함수 | 시간(s) | 남은 위반 |
 |---|---|---|---|---|---|

@@ -1,9 +1,10 @@
 """베이스라인 실행: 배정 → 배선 → 검증 → 결과 저장 + 실행 기록.
 
 사용법
-  python3 run.py instances/*.json
+  (cd router_rs && cargo build --release)          # 처음 한 번: 배선 Rust 워커 빌드
+  python3 run.py instances/*.json                  # 기본 엔진 rust
   python3 run.py instances/small_1.json --rounds 30 --out results
-  python3 run.py instances/*.json --engine rust    # 배선을 Rust 워커로 (cargo build --release 먼저)
+  python3 run.py instances/small_*.json --engine py  # Python 기준 구현 (작은 인스턴스 대조용)
 
 산출물
   results/<인스턴스>.sol.json   해
@@ -29,7 +30,7 @@ SOLVER = "baseline-v0 (group-aware greedy-assign + direction-state A* + reorder 
 def route_rust(inst, assign, rounds, verbose):
     """배선을 Rust 워커에 맡긴다. 알고리즘은 router.route_all + match_groups 와 같다."""
     if not os.path.exists(RUST_BIN):
-        sys.exit("Rust 워커가 없습니다: cd router_rs && cargo build --release")
+        sys.exit("Rust 워커가 없습니다: (cd router_rs && cargo build --release) 로 빌드하거나 --engine py 로 실행하세요")
     req = json.dumps({"instance": inst, "assign": {str(k): v for k, v in assign.items()}, "max_rounds": rounds})
     out = subprocess.run([RUST_BIN], input=req, capture_output=True, text=True, check=True)
     if verbose:
@@ -39,7 +40,7 @@ def route_rust(inst, assign, rounds, verbose):
     return routes, res["failed"], res["rounds"], res["matched"]
 
 
-def solve(inst, rounds, verbose, engine="py"):
+def solve(inst, rounds, verbose, engine="rust"):
     log = print if verbose else None
     assign = assign_c4(inst)
     if engine == "rust":
@@ -60,7 +61,7 @@ def main():
     ap.add_argument("instances", nargs="+")
     ap.add_argument("--rounds", type=int, default=20)
     ap.add_argument("--out", default="results")
-    ap.add_argument("--engine", choices=["py", "rust"], default="py", help="배선 엔진")
+    ap.add_argument("--engine", choices=["py", "rust"], default="rust", help="배선 엔진 (기본 rust, py 는 기준 구현)")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
