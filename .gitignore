@@ -10,3 +10,8 @@ __pycache__/
 *.pyc
 .DS_Store
 target/
+# 대회 배포 자료 (배포 조건 확인 전까지 저장소에 넣지 않는다)
+ASK_competition/
+2_참가자_스타터키트/
+*.zip
+baseline/results_ask/

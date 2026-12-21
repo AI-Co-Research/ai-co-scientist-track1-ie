@@ -3,7 +3,35 @@
 목표: 모든 제약을 지키는 해를 하나 내는 것. 성능 개선은 이 위에서 한다.
 외부 패키지 없이 Python 3.9 이상 표준 라이브러리만 쓴다.
 
-## 실행
+## 공식 벤치마크 (ASK_competition)
+
+출제 측 인스턴스 9 개(`../ASK_competition/`, 저장소에는 넣지 않음)를 푸는 코드는 `ask/` 와 Rust `ask_router` 에 있다.
+
+```bash
+cd baseline
+(cd router_rs && cargo build --release)
+python3 -m ask.validate --all ../ASK_competition            # 기준해 9 개 검증 (모두 위반 0, 목적함수 일치)
+python3 -m ask.solve --all ../ASK_competition --out results_ask   # 배정 → 배선 → 검증, 공식 형식으로 저장
+python3 -m unittest tests.test_ask_validate                 # 공식 검증기 변이 시험
+```
+
+| 파일 | 역할 |
+|---|---|
+| `ask/load.py` | yaml(표준 라이브러리 파서)·csv 읽기, routing_result.json 읽기/쓰기 |
+| `ask/validate.py` | 공식 검증기. 제약 8 종, 간격 7 종(via 포함), 목적함수 |
+| `ask/solve.py` | σ 그룹 띠 배정 + 밀도 탐욕 배정, Rust 호출, 폴리라인 변환, 실행 기록 |
+| `router_rs/src/bin/ask_router.rs` | 방향 상태 A* (via 간격, 정적 장애물 비트맵), 재정렬, 그룹 길이 재배선 |
+
+기준해 데이터로 확정한 해석: m1 = C4 쪽, 층 길이 비율은 전체 합 기준, via 간격은 닿는 층이 겹칠 때만,
+안 고른 C4 후보도 장애물, via 는 자기 단자와도 간격 적용. 근거는 `ask/validate.py` 머리말과 연구계획서 표 Ⅰ-3.
+
+결과 (2026-12-21, macOS 단일 코어, 9 개 합 약 37 초): 9 개 모두 제약 충족, 기준해 대비 목적함수
+small −32.1 / −61.3 / −44.3 %, medium −40.9 / −49.3 / −53.8 %, large −37.0 / −32.9 / −42.8 %.
+남은 위험: via 적층(같은 XY 연속 via) 사용이 많다. 출제 측 판정이 다르면 적층 금지 모드가 필요하다.
+
+## 합성 인스턴스 베이스라인
+
+### 실행
 
 ```bash
 cd baseline
