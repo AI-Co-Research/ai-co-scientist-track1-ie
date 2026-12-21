@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연구계획서 (초안) — AI Co-Scientist Challenge Korea 2027 Track 1 산업공학</title>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: #ececec;
+    color: #000;
+    font-family: "Noto Serif KR", "AppleMyungjo", "Batang", "바탕", serif;
+    font-size: 10.5pt;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .sans, h1, h2, h3, h4, th, .cover-title, .toc, .idea-title, .label {
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10mm auto;
+    padding: 22mm 20mm 24mm;
+    background: #fff;
+    box-shadow: 0 1px 6px rgba(0,0,0,.15);
+  }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.4; font-weight: 700; }
+  h2 {
+    font-size: 15pt;
+    border-top: 2px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 5px 0 4px;
+    margin: 0 0 14px;
+  }
+  h3 { font-size: 12pt; margin: 20px 0 8px; }
+  h4 { font-size: 10.5pt; margin: 14px 0 5px; }
+  p { margin: 0 0 8px; text-align: justify; }
+  ul, ol { margin: 0 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .small { font-size: 9pt; }
+  .note { font-size: 9pt; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 12px;
+    font-size: 9.5pt;
+    border-top: 1.5px solid #000;
+    border-bottom: 1.5px solid #000;
+    break-inside: avoid;
+  }
+  th, td {
+    border: 1px solid #000;
+    padding: 5px 7px;
+    vertical-align: top;
+    text-align: left;
+  }
+  table tr > :first-child { border-left: none; }
+  table tr > :last-child { border-right: none; }
+  th { font-weight: 700; background: #f2f2f2; }
+  thead th { border-bottom: 1.5px solid #000; }
+  tr { break-inside: avoid; }
+  .c { text-align: center !important; }
+  table.compact { font-size: 9pt; line-height: 1.5; }
+  table.compact th, table.compact td { padding: 3px 6px; }
+  caption { caption-side: top; text-align: left; font-size: 9.5pt; font-weight: 700; padding-bottom: 3px; font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+
+  .frame {
+    border: 1px solid #000;
+    padding: 10px 14px;
+    margin: 8px 0 12px;
+    break-inside: avoid;
+  }
+  .frame > :last-child { margin-bottom: 0; }
+  .frame .label { font-weight: 700; display: block; margin-bottom: 4px; }
+
+  .formula {
+    border-left: 3px double #000;
+    padding: 6px 12px;
+    margin: 6px 0 10px;
+    font-family: "Times New Roman", "Noto Serif KR", serif;
+    break-inside: avoid;
+  }
+  .formula div { margin: 2px 0; }
+  .formula .tag { float: right; font-size: 9pt; }
+
+  pre.algo {
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 8.6pt;
+    line-height: 1.5;
+    border: 1px solid #000;
+    padding: 8px 12px;
+    margin: 6px 0 12px;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+
+  /* 표지 */
+  .cover { display: flex; flex-direction: column; }
+  .cover .head { text-align: center; margin-top: 14mm; font-size: 11pt; }
+  .cover .rule { border-top: 3px double #000; margin: 10mm 0 0; }
+  .cover-title { text-align: center; font-size: 26pt; font-weight: 800; letter-spacing: 6px; margin: 16mm 0 6mm; }
+  .cover .topic-table { width: 100%; margin-top: 14mm; font-size: 10.5pt; }
+  .cover .topic-table th { width: 26%; text-align: center; }
+  .cover .sign { margin-top: auto; text-align: center; font-size: 11pt; line-height: 2.2; }
+  .cover .sign .org { font-size: 14pt; font-weight: 700; margin-top: 6mm; font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+
+  /* 목차 */
+  .toc { font-size: 10.5pt; }
+  .toc .row { display: flex; align-items: baseline; margin: 3px 0; }
+  .toc .row .t { white-space: nowrap; }
+  .toc .row .dots { flex: 1; border-bottom: 1px dotted #000; margin: 0 6px; transform: translateY(-3px); }
+  .toc .lv1 { font-weight: 700; margin-top: 9px; }
+  .toc .lv2 { padding-left: 16px; }
+
+  /* 아이디어 */
+  .idea-title {
+    font-size: 13pt;
+    font-weight: 700;
+    border-bottom: 1.5px solid #000;
+    padding-bottom: 3px;
+    margin: 0 0 8px;
+  }
+  .idea-summary { width: 100%; margin-bottom: 10px; break-inside: avoid; }
+  .idea-summary th { width: 18%; }
+  .idea + .idea { margin-top: 18px; }
+  .page.flow > h2:first-child { margin-top: 0; }
+
+  svg { display: block; margin: 8px auto 4px; max-width: 100%; height: auto; }
+  .fig-cap { text-align: center; font-size: 9pt; margin-bottom: 12px; font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+
+  footer.end { margin-top: 18px; border-top: 1px solid #000; padding-top: 6px; font-size: 8.5pt; }
+
+  /* 인쇄 */
+  @page {
+    size: A4;
+    margin: 18mm 17mm 20mm;
+    @bottom-center { content: "- " counter(page) " -"; font-size: 9pt; font-family: serif; }
+  }
+  @page :first { @bottom-center { content: none; } }
+  @media print {
+    body { background: #fff; font-size: 10pt; }
+    .page { width: auto; min-height: auto; margin: 0; padding: 0; box-shadow: none; }
+    .page.break { break-before: page; }
+    .page.flow { margin-top: 10mm; }
+    .cover { min-height: 255mm; }
+    h2, h3, h4, .idea-title { break-after: avoid; }
+    .no-print { display: none !important; }
+  }
+  .print-btn {
+    position: fixed; right: 18px; bottom: 18px;
+    background: #fff; color: #000; border: 1px solid #000;
+    padding: 8px 14px; font-size: 10pt; cursor: pointer;
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn no-print" onclick="window.print()">인쇄 / PDF 저장</button>
+
+<!-- ═════════════ 표지 ═════════════ -->
+<section class="page cover">
+  <div class="head sans">「AI Co-Scientist Challenge Korea 2027」 Track 1 지정주제 · 산업공학 분야</div>
+  <div class="rule"></div>
+  <div class="cover-title">연 구 계 획 서</div>
+  <p class="c" style="text-align:center; font-size:13pt; margin:0;">층 전환 기반 무(無)굴곡 배선과 검증 가능한 AI 공동연구 루프를 이용한<br>C4 범프 배치·다층 배선 동시 최적화</p>
+
+  <table class="topic-table">
+    <tr><th>출제 문제</th><td>AI 활용 반도체 패키징 내부 단자(C4 범프) 배치와 다층 배선 동시 최적화</td></tr>
+    <tr><th>연구 목표</th><td>공식 인스턴스 9개 전부 유효해 확보, 기준해 대비 목적함수 30% 이상 개선, AI 기여의 정량 분리</td></tr>
+    <tr><th>핵심 방법</th><td>자체 제약 검증기, 밀도·그룹 인지 C4 배정, 방향 상태 A*·혼잡 협상 배선, 혼잡도 예측 모델, LLM 휴리스틱 탐색</td></tr>
+    <tr><th>예비 결과</th><td>공식 인스턴스 9개 전부 모든 제약 충족, 기준해 대비 목적함수 32.1~61.3% 감소 (2026. 12. 21. 기준)</td></tr>
+    <tr><th>문서 구분</th><td>사전심사 제출용 초안 (v0.1)</td></tr>
+  </table>
+
+  <div class="sign">
+    2026년 12월 21일
+    <div class="org">팀명: ________________________</div>
+    대표자: ____________ (인)
+  </div>
+</section>
+
+<!-- ═════════════ 요약 ═════════════ -->
+<section class="page break flow">
+  <h2>요 약</h2>
+
+  <div class="frame">
+    <span class="label">연구 목표</span>
+    <p>최상층 micro bump와 최하층 C4 후보가 주어진 4층 팔각 격자에서, net마다 C4 범프를 고르고 다층 배선 경로를 동시에 정해 <b>총 배선 길이 + 25 × 총 bend 수</b>를 최소화한다. 공식 인스턴스 9개 모두에서 제약을 만족하는 해를 내고, 출제 측 기준해보다 목적함수를 크게 줄이는 것이 목표이다.</p>
+  </div>
+
+  <div class="frame">
+    <span class="label">핵심 관찰</span>
+    <p>문제 설명서는 bend를 <b>같은 층 안에서</b> 방향이 바뀐 횟수로만 세고, via는 목적함수에 들어가지 않는다. 따라서 방향을 바꿔야 하는 지점에서 층을 바꾸면 bend 비용 없이 경로를 꺾을 수 있다. 각 층이 직선 구간 하나를 맡는 경로가 이상적인 형태이다. 기준해는 이 성질을 거의 쓰지 않는다. 9개 기준해의 bend는 339~3,563개이고, 본 팀 예비 해는 15~621개이다.</p>
+    <p>더 중요한 사실은 bend를 줄이고 나면 <b>목적함수의 약 90%가 C4 배정 단계에서 정해진다</b>는 점이다. 실제 배선 길이는 배정이 정한 직선거리 합보다 2~9%만 길다. 따라서 본 연구의 중심 과제는 밀도·그룹 길이 제약 아래의 배정 최적화이며, AI 활용도 이 단계에 집중한다.</p>
+  </div>
+
+  <div class="frame">
+    <span class="label">접근 방법</span>
+    <ol>
+      <li><b>검증기 우선.</b> 검증 코드가 제공되지 않으므로 제약 8종과 yaml의 간격 표를 그대로 구현한 검증기를 먼저 만든다. 기준해 9개로 해석을 확정했다. 9개 모두 위반 0이고, 목적함수가 기준해 summary 파일과 소수점까지 일치한다.</li>
+      <li><b>배정.</b> 밀도 창(3×3 후보 창당 최대 6개) 안에서 가까운 후보부터 고르고, 길이 편차 제약(σ)이 있는 그룹은 거리를 띠 안으로 모은다.</li>
+      <li><b>배선.</b> (위치, 층, 진입 방향) 상태의 A*로 45° 제약과 bend 비용을 탐색에 직접 넣는다. via 간격과 정적 장애물을 함께 처리하고, 실패 net은 순서를 바꿔 다시 배선하며, 본선에서는 혼잡 협상(PathFinder) 방식으로 확장한다.</li>
+      <li><b>AI 활용.</b> 혼잡도 예측 모델로 배정 비용을 보정하고, LLM이 배선 순서·비용 함수를 제안하면 자동 채점으로 걸러 낸다. AI가 바꾼 부분은 끄고 켠 비교 실험으로 기여를 따로 잰다.</li>
+    </ol>
+  </div>
+
+  <table class="compact">
+    <caption>표 0. 예비 결과 요약 (공식 인스턴스, 2026. 12. 21.)</caption>
+    <thead><tr><th>인스턴스</th><th class="c">제약 충족</th><th class="c">기준해 목적함수</th><th class="c">본 팀 목적함수</th><th class="c">감소율</th></tr></thead>
+    <tbody>
+      <tr><td>small_1</td><td class="c">충족</td><td class="c">113,204.7</td><td class="c">76,915.9</td><td class="c">32.1%</td></tr>
+      <tr><td>small_2</td><td class="c">충족</td><td class="c">61,186.8</td><td class="c">23,662.6</td><td class="c">61.3%</td></tr>
+      <tr><td>small_3</td><td class="c">충족</td><td class="c">79,899.2</td><td class="c">44,493.8</td><td class="c">44.3%</td></tr>
+      <tr><td>medium_1</td><td class="c">충족</td><td class="c">424,513.3</td><td class="c">250,833.6</td><td class="c">40.9%</td></tr>
+      <tr><td>medium_2</td><td class="c">충족</td><td class="c">480,679.6</td><td class="c">243,870.8</td><td class="c">49.3%</td></tr>
+      <tr><td>medium_3</td><td class="c">충족</td><td class="c">397,671.8</td><td class="c">183,791.3</td><td class="c">53.8%</td></tr>
+      <tr><td>large_1</td><td class="c">충족</td><td class="c">590,117.4</td><td class="c">371,633.3</td><td class="c">37.0%</td></tr>
+      <tr><td>large_2</td><td class="c">충족</td><td class="c">523,784.7</td><td class="c">351,214.6</td><td class="c">32.9%</td></tr>
+      <tr><td>large_3</td><td class="c">충족</td><td class="c">688,708.7</td><td class="c">393,676.1</td><td class="c">42.8%</td></tr>
+      <tr><th>규모별 평균</th><td class="c" colspan="4">small 45.9% · medium 48.0% · large 37.6% 감소 (9개 실행 시간 합 약 37초)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═════════════ 연구 설계의 출발점 ═════════════ -->
+<section class="page break flow">
+  <h2>연구 설계의 출발점: 공고문 요구사항과 데이터</h2>
+
+  <h3 style="margin-top:0">1. 공고문 요구사항에서 도출한 설계 원칙</h3>
+  <table class="compact">
+    <caption>표 A-1. 공고문 문구와 본 연구의 대응</caption>
+    <thead><tr><th style="width:30%">공고문 요구사항 (원문 요지)</th><th style="width:22%">해석</th><th>본 연구의 대응</th></tr></thead>
+    <tbody>
+      <tr><td>가설 수립, 실험·계산, 분석, 검증 등 문제해결 <b>전 과정</b>에 AI를 적극 활용</td><td>AI는 코드 도구가 아니라 연구 단계마다 참여해야 함</td><td>AI가 가설을 내고 자동 실험·분석·검증으로 닫는 <b>AI 공동연구 루프</b>를 연구 방법 자체로 삼는다 (Ⅲ장)</td></tr>
+      <tr><td>본심사 ① <b>최소 요건 충족 검증</b></td><td>제약 위반이 하나라도 있으면 정량 평가 전에 탈락할 수 있음</td><td>검증 코드가 제공되지 않으므로 자체 검증기를 먼저 만들고 기준해 9개로 해석을 확정 (Ⅰ-3)</td></tr>
+      <tr><td>본심사 ② <b>AI 연구기여도 평가</b></td><td>정량 성과와 별도로 AI 기여를 증명해야 함</td><td>개선마다 출처(연구자·AI)를 기록하고, AI 구성 요소는 끄고 켠 비교 실험으로 기여분을 수치화</td></tr>
+      <tr><td>본심사 ③ <b>정량·정성 평가</b></td><td>기준해 대비 점수와 과학적 설명이 함께 필요</td><td>정량: 기준해 대비 감소율과 하한 대비 갭. 정성: 목적함수 구조 분석(아래 2절), 해석 쟁점 판정 과정</td></tr>
+      <tr><td>연구윤리: 허위·조작 금지, <b>AI 활용 내역 공개, 결과 검증 및 재현성 확보</b></td><td>결과를 제3자가 다시 만들 수 있어야 함</td><td>결정적 실행, 실행마다 자동 기록(runs.jsonl), 검증기·코드·실행 환경 일괄 제출</td></tr>
+      <tr><td>GH200 GPU 및 국산 AI 모델 지원 (외부 자원도 허용)</td><td>계산 자원을 쓰는 AI 방법이 가능함</td><td>배정 비용 함수의 LLM 진화 탐색과 대리 모델 학습을 GH200에서 수행. 국산 모델을 교차검증 LLM 중 하나로 사용</td></tr>
+      <tr><td>공개·출제 측 제공 데이터 사용 원칙</td><td>외부 데이터 사용 시 목록·설명 제출</td><td>출제 측 인스턴스 9개만 사용. 학습용 추가 인스턴스는 자체 생성기로 만들고 생성 방법을 공개</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. 예비 실험에서 얻은 핵심 사실</h3>
+  <p>9개 인스턴스의 예비 해를 분해하면 목적함수가 어디서 결정되는지 드러난다. 실제 배선 길이는 C4 배정이 정한 직선거리 합보다 2.2~9.3%만 길고, bend 항은 목적함수의 2~4%에 불과하다. 즉 <b>목적함수의 약 90%는 배선이 아니라 배정 단계에서 정해진다.</b> 반면 밀도·중복 제약을 무시한 "가장 가까운 후보" 직선거리 합은 실제 배정의 1/4~1/10 수준이다. micro bump가 군집으로 몰려 있어 밀도 제약(3×3 창당 6개)이 C4를 넓게 흩어 놓기 때문이다.</p>
+  <table class="compact">
+    <caption>표 A-2. 목적함수 분해 (예비 해, µm)</caption>
+    <thead><tr><th>인스턴스</th><th class="c">목적함수</th><th class="c">배정 직선거리 합</th><th class="c">배선 초과분</th><th class="c">bend 항</th></tr></thead>
+    <tbody>
+      <tr><td>small_1</td><td class="c">76,916</td><td class="c">65,650</td><td class="c">7.3%</td><td class="c">6,500</td></tr>
+      <tr><td>small_2</td><td class="c">23,663</td><td class="c">22,751</td><td class="c">2.4%</td><td class="c">375</td></tr>
+      <tr><td>small_3</td><td class="c">44,494</td><td class="c">39,801</td><td class="c">4.0%</td><td class="c">3,100</td></tr>
+      <tr><td>medium_1</td><td class="c">250,834</td><td class="c">228,668</td><td class="c">4.5%</td><td class="c">11,975</td></tr>
+      <tr><td>medium_2</td><td class="c">243,871</td><td class="c">230,477</td><td class="c">2.2%</td><td class="c">8,350</td></tr>
+      <tr><td>medium_3</td><td class="c">183,791</td><td class="c">166,074</td><td class="c">5.8%</td><td class="c">8,125</td></tr>
+      <tr><td>large_1</td><td class="c">371,633</td><td class="c">342,012</td><td class="c">4.7%</td><td class="c">13,450</td></tr>
+      <tr><td>large_2</td><td class="c">351,215</td><td class="c">315,214</td><td class="c">7.0%</td><td class="c">14,075</td></tr>
+      <tr><td>large_3</td><td class="c">393,676</td><td class="c">345,847</td><td class="c">9.3%</td><td class="c">15,525</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. 연구 질문</h3>
+  <table class="compact">
+    <thead><tr><th class="c" style="width:8%">RQ</th><th style="width:38%">질문</th><th>방법과 판정 기준</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>밀도·그룹 길이 제약이 있는 C4 배정에서 현재 해는 최적과 얼마나 떨어져 있는가?</td><td>배정 문제를 정수계획으로 정식화해 하한을 구하고, 배정 직선거리 합 기준 최적성 갭을 보고한다.</td></tr>
+      <tr><td class="c">2</td><td>AI가 사람이 설계한 배정 규칙(최근접 탐욕, 거리 띠)보다 나은 배정 비용 함수를 찾을 수 있는가?</td><td>LLM이 비용 함수 코드를 제안하고 검증기·목적함수로 채점하는 진화 탐색. 사람 설계 대비 목적함수 감소를 같은 시간 예산에서 비교한다.</td></tr>
+      <tr><td class="c">3</td><td>배정이 남은 10%(배선 초과분·bend)에 주는 영향을 예측해 배정에 되먹일 수 있는가?</td><td>배정안에서 배선 혼잡을 예측하는 대리 모델을 학습해 배정 비용에 더하고, 배선 초과분 감소로 효과를 잰다.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">※ 본선 기간의 계산 자원과 시간은 기여 비중이 큰 RQ1·RQ2에 먼저 배분한다. 배선 엔진은 이미 배정 직선거리 대비 2~9% 이내로 동작하므로, 배선 개선은 협상 배선으로 유효성을 지키는 수준에 둔다.</p>
+</section>
+
+<!-- ═════════════ Ⅰ. 문제 이해 ═════════════ -->
+<section class="page break flow">
+  <h2>Ⅰ. 문제 이해</h2>
+
+  <h3>1. 문제 정의</h3>
+  <p>폭 W, 높이 H, 층 수 L의 팔각 격자가 주어진다. 격자 간격은 Δ = 4µm(배선 폭과 같음)이고, 수평·수직 간선 길이는 Δ, 대각선은 √2Δ이다. 최상층(m4)에는 위치가 고정된 신호 micro bump N개와 dummy bump가 있고, 최하층(m1)에는 C4 후보가 격자 형태로 놓인다. net마다 다음 두 가지를 정한다.</p>
+  <ul>
+    <li><b>배정:</b> C4 후보 하나. 고르지 않은 후보는 dummy C4로 남아 장애물이 된다.</li>
+    <li><b>배선:</b> C4에서 출발해 m1 → m2 → m3 → m4 순서로 층마다 한 번씩 via로 올라가 자기 micro bump에 닿는 경로.</li>
+  </ul>
+  <div class="formula">
+    <div>최소화 &nbsp; Σ<sub>n</sub> len(P<sub>n</sub>) + η · Σ<sub>n</sub> bend(P<sub>n</sub>) <span class="tag">η = 25</span></div>
+    <div>bend(P) = 같은 층 안에서 연속한 두 간선의 방향이 다른 횟수 (via 이동은 bend 아님)</div>
+  </div>
+
+  <table class="compact">
+    <caption>표 Ⅰ-1. 제약 조건</caption>
+    <thead><tr><th class="c" style="width:6%">#</th><th style="width:24%">제약</th><th>판정 기준</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>배정</td><td>net마다 C4 후보 정확히 하나, 중복 사용 금지</td></tr>
+      <tr><td class="c">2</td><td>밀도</td><td>C4 후보 격자의 임의의 q×q 창(q=3) 안에 선택된 C4 ≤ p개(p=6)</td></tr>
+      <tr><td class="c">3</td><td>연결성</td><td>층 이동은 아래→위만, net당 L−1회. 같은 층 안에서 같은 격자점 재방문(순환) 금지</td></tr>
+      <tr><td class="c">4</td><td>꺾기 각도</td><td>연속한 두 간선은 직진 또는 ±45°만 허용</td></tr>
+      <tr><td class="c">5</td><td>간격</td><td>배선·via·micro bump·C4 사이 중심 거리 ≥ yaml 간격 표 값 (같은 값 허용)</td></tr>
+      <tr><td class="c">6</td><td>via 적층</td><td>같은 net의 연속 via는 같은 XY에 쌓을 수 있음. 위치가 다르면 같은 net이라도 간격 적용</td></tr>
+      <tr><td class="c">7</td><td>그룹 길이 편차</td><td>(그룹 최대 길이 − 최소 길이) / 최소 길이 ≤ σ<sub>k</sub> (σ가 지정된 그룹만)</td></tr>
+      <tr><td class="c">8</td><td>층 길이 비율</td><td>층 l 배선 길이 / 전체 배선 길이 ≤ ρ<sub>l</sub> (공식 인스턴스는 m1만 지정, 0.20~0.25)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. 공식 인스턴스 분석</h3>
+  <table class="compact">
+    <caption>표 Ⅰ-2. 공식 인스턴스 9개의 구성 (출제 측 제공 데이터에서 직접 집계)</caption>
+    <thead><tr><th>인스턴스</th><th class="c">net 수</th><th class="c">그룹</th><th class="c">영역(µm)</th><th class="c">σ 지정 그룹</th><th class="c">dummy 비율 φ</th><th class="c">C4 후보</th><th class="c">기준해 bend 비중</th></tr></thead>
+    <tbody>
+      <tr><td>small_1</td><td class="c">100</td><td class="c">1</td><td class="c">2,500×5,000</td><td class="c">G1 0.20</td><td class="c">1.0</td><td class="c">561</td><td class="c">19.7%</td></tr>
+      <tr><td>small_2</td><td class="c">100</td><td class="c">3</td><td class="c">2,500×5,000</td><td class="c">G1 0.25</td><td class="c">1.0</td><td class="c">561</td><td class="c">13.9%</td></tr>
+      <tr><td>small_3</td><td class="c">100</td><td class="c">1</td><td class="c">5,000×2,500</td><td class="c">G1 0.30</td><td class="c">1.0</td><td class="c">561</td><td class="c">12.2%</td></tr>
+      <tr><td>medium_1</td><td class="c">556</td><td class="c">3</td><td class="c">10,000×5,000</td><td class="c">G1 0.15, G2 0.20</td><td class="c">0.0</td><td class="c">2,178</td><td class="c">12.8%</td></tr>
+      <tr><td>medium_2</td><td class="c">556</td><td class="c">3</td><td class="c">10,000×5,000</td><td class="c">G1 0.15, G2 0.20</td><td class="c">0.0</td><td class="c">2,178</td><td class="c">12.1%</td></tr>
+      <tr><td>medium_3</td><td class="c">556</td><td class="c">3</td><td class="c">5,000×10,000</td><td class="c">G1 0.15</td><td class="c">0.0</td><td class="c">2,178</td><td class="c">11.9%</td></tr>
+      <tr><td>large_1</td><td class="c">902</td><td class="c">5</td><td class="c">10,000×10,000</td><td class="c">G1 0.20</td><td class="c">1.0</td><td class="c">4,356</td><td class="c">13.6%</td></tr>
+      <tr><td>large_2</td><td class="c">902</td><td class="c">3</td><td class="c">10,000×10,000</td><td class="c">G1 0.15</td><td class="c">0.5</td><td class="c">4,356</td><td class="c">14.4%</td></tr>
+      <tr><td>large_3</td><td class="c">902</td><td class="c">5</td><td class="c">10,000×10,000</td><td class="c">G1 0.20</td><td class="c">1.0</td><td class="c">4,356</td><td class="c">12.9%</td></tr>
+    </tbody>
+  </table>
+  <p>모든 인스턴스가 L = 4, Δ = 4µm, η = 25, q = 3, p = 6으로 같다. Δ 격자로 환산하면 large는 2,501×2,501×4, 약 2,500만 개 격자점이다. 방향 상태까지 넣으면 탐색 공간이 2억 개를 넘으므로, 메모리를 격자 전체에 미리 잡는 방식은 쓸 수 없다. micro bump는 군집으로 몰려 있어 가까운 C4 후보만으로는 밀도 제약(3×3 창당 6개)을 지킬 수 없고, 일부 net은 먼 후보를 써야 한다. 기준해 목적함수 중 bend 항의 비중은 12~20%이다.</p>
+</section>
+
+<section class="page break flow">
+  <h3 style="margin-top:0">3. 해석 쟁점과 데이터 기반 확정</h3>
+  <p>문제 설명서만으로는 해석이 갈리는 부분이 있다. 본 팀은 각 쟁점을 기준해 9개의 실제 기하 데이터로 판정했다. 기준해는 출제 측이 유효하다고 밝힌 해이므로, 기준해가 어기는 해석은 출제 의도와 다르다고 본다.</p>
+  <table class="compact">
+    <caption>표 Ⅰ-3. 해석 쟁점 판정 결과</caption>
+    <thead><tr><th style="width:20%">쟁점</th><th style="width:40%">기준해에서 관찰한 사실</th><th>채택한 해석</th></tr></thead>
+    <tbody>
+      <tr><td>층 번호 방향</td><td>9개 모두 m1이 C4에서 시작하고 m4가 micro bump에서 끝남 (README 문장은 반대로 기술)</td><td>m1 = C4 쪽, m4 = micro bump 쪽 (데이터 우선)</td></tr>
+      <tr><td>층 길이 비율</td><td>net 단위로 재면 기준해도 인스턴스마다 8~277개 net이 ρ를 넘지만, 전체 합은 0.111~0.244로 모두 ρ 이하</td><td>전체 net 합 기준 (기준해의 LAYER_M1 행과 같은 정의)</td></tr>
+      <tr><td>via 간격 범위</td><td>m1–m2 via와 다른 net의 m3–m4 via가 같은 XY에 놓인 사례가 7개 인스턴스에서 관찰됨. 닿는 층이 겹치는 via끼리의 최소 거리는 정확히 12µm</td><td>닿는 층이 하나라도 겹치는 via끼리만 간격 적용</td></tr>
+      <tr><td>고르지 않은 C4</td><td>배선과의 최소 거리 26.83µm(기준 26), via와의 최소 거리 28.0µm(기준 28)로 간격을 정확히 지킴</td><td>모든 C4 후보를 장애물로 취급</td></tr>
+      <tr><td>자기 단자와 via</td><td>자기 C4와 via 사이 최소 28.0µm, 자기 micro bump와 via 사이 최소 20.0µm</td><td>via는 자기 단자와도 간격 적용 (엄격 해석)</td></tr>
+      <tr><td>bend 집계</td><td>폴리라인 꼭짓점의 꺾임이 모두 45°이고, 꼭짓점 수 합이 summary의 bend 수와 일치</td><td>같은 층 안 45° 꺾임 1회 = bend 1 (90°는 두 꺾임으로 2)</td></tr>
+      <tr><td>배선 간 거리</td><td>기준해 최소 11.31µm, yaml 기준 8µm</td><td>yaml 값(8µm)을 기준으로 하고 같은 값 허용</td></tr>
+    </tbody>
+  </table>
+  <p>이 해석으로 구현한 검증기는 기준해 9개 모두 위반 0으로 판정한다. net별 길이·bend 수와 목적함수도 출제 측 routing_metrics.csv, summary.json과 모두 일치한다. 그러나 출제 측 검증 코드는 공개되지 않았으므로, 위 해석 중 결과에 영향이 큰 두 가지(via 적층, 자기 단자 간격)는 본선 기간 질의 창구로 확인을 요청할 계획이다.</p>
+</section>
+
+<!-- ═════════════ Ⅱ. 접근 방법 ═════════════ -->
+<section class="page break flow">
+  <h2>Ⅱ. 접근 방법</h2>
+
+  <h3>1. 전체 구조</h3>
+  <table class="compact">
+    <caption>표 Ⅱ-1. 풀이 파이프라인</caption>
+    <thead><tr><th class="c" style="width:7%">단계</th><th style="width:20%">구성 요소</th><th>내용</th><th style="width:16%">상태</th></tr></thead>
+    <tbody>
+      <tr><td class="c">0</td><td>제약 검증기</td><td>제약 8종, 간격 7종, 목적함수 계산. 공간 해시로 large 기준해를 1초 안에 판정. 변이 시험 14건</td><td>완료</td></tr>
+      <tr><td class="c">1</td><td>C4 배정</td><td>밀도 창을 지키는 탐욕 배정. σ 그룹은 거리 하한 D/(1+0.95σ) 아래 배정에 벌점을 주어 그룹 안 거리를 모음</td><td>기초 구현</td></tr>
+      <tr><td class="c">2</td><td>배선 엔진</td><td>방향 상태 A* (Rust). 정적 장애물은 칸·방향별 비트맵으로 미리 계산하고, 다른 net의 배선·via는 버킷 해시로 조회</td><td>기초 구현</td></tr>
+      <tr><td class="c">3</td><td>충돌 해소</td><td>현재는 실패 net을 앞세워 다시 배선. 본선에서 혼잡 비용을 누적하는 협상 배선(PathFinder)으로 교체</td><td>본선 과제</td></tr>
+      <tr><td class="c">4</td><td>길이 맞춤</td><td>σ 그룹에서 짧은 net을 목표 길이 이상으로 재배선. 층 전환 우회로 bend 없이 길이를 늘림</td><td>기초 구현, 속도 개선 필요</td></tr>
+      <tr><td class="c">5</td><td>국소 재최적화</td><td>목적함수 기여가 큰 영역을 골라 배정·배선을 함께 다시 푸는 대규모 이웃 탐색(LNS)</td><td>본선 과제</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. 층 전환을 이용한 bend 회피</h3>
+  <p>via가 무료이고 bend가 층 안에서만 세어지므로, 방향 상태 A*는 꺾어야 할 곳에서 스스로 층을 바꾼다. 4개 층이 각각 직선 하나를 맡으면 bend 0으로 최대 세 번 방향을 바꿀 수 있다. 이 성질은 탐색 비용 함수에 이미 들어 있어 별도 규칙이 필요 없다. 다만 via 사이 간격(12µm), via와 bump 사이 간격(20·28µm)이 via를 둘 수 있는 위치를 제한하므로, 이 간격을 A* 상태 전이에서 직접 검사한다.</p>
+  <table class="compact">
+    <caption>표 Ⅱ-2. 기준해와 예비 해의 길이·bend 비교</caption>
+    <thead><tr><th>인스턴스</th><th class="c">기준해 길이(µm)</th><th class="c">기준해 bend</th><th class="c">예비 해 길이(µm)</th><th class="c">예비 해 bend</th><th class="c">길이 감소</th></tr></thead>
+    <tbody>
+      <tr><td>small_1</td><td class="c">90,880</td><td class="c">893</td><td class="c">70,416</td><td class="c">260</td><td class="c">22.5%</td></tr>
+      <tr><td>small_2</td><td class="c">52,712</td><td class="c">339</td><td class="c">23,288</td><td class="c">15</td><td class="c">55.8%</td></tr>
+      <tr><td>small_3</td><td class="c">70,124</td><td class="c">391</td><td class="c">41,394</td><td class="c">124</td><td class="c">41.0%</td></tr>
+      <tr><td>medium_1</td><td class="c">370,313</td><td class="c">2,168</td><td class="c">238,859</td><td class="c">479</td><td class="c">35.5%</td></tr>
+      <tr><td>medium_2</td><td class="c">422,505</td><td class="c">2,327</td><td class="c">235,521</td><td class="c">334</td><td class="c">44.3%</td></tr>
+      <tr><td>medium_3</td><td class="c">350,522</td><td class="c">1,886</td><td class="c">175,666</td><td class="c">325</td><td class="c">49.9%</td></tr>
+      <tr><td>large_1</td><td class="c">510,017</td><td class="c">3,204</td><td class="c">358,183</td><td class="c">538</td><td class="c">29.8%</td></tr>
+      <tr><td>large_2</td><td class="c">448,285</td><td class="c">3,020</td><td class="c">337,140</td><td class="c">563</td><td class="c">24.8%</td></tr>
+      <tr><td>large_3</td><td class="c">599,634</td><td class="c">3,563</td><td class="c">378,151</td><td class="c">621</td><td class="c">36.9%</td></tr>
+    </tbody>
+  </table>
+  <p>예비 해는 bend뿐 아니라 길이도 짧다. 밀도 제약 안에서 가까운 C4를 고르는 배정과, bend 비용 때문에 생기던 우회가 사라진 효과가 함께 나타난 것으로 본다. 두 효과의 크기는 본선에서 배정만 바꾼 실험과 배선만 바꾼 실험으로 분리해 보고한다.</p>
+
+  <h3>3. 남은 기술 과제</h3>
+  <ul>
+    <li><b>길이 편차 제약 그룹 (해결한 사례).</b> 처음에는 밀도 제약 때문에 먼 후보를 받은 net이 그룹 최대 길이를 끌어올려, 나머지 net 전부를 우회시켜야 했다(medium_2 G2의 배정 후 거리 편차 0.88, 재배선에 10분 이상). σ 그룹을 먼저, 모든 net이 거리 띠 [D/(1+0.8σ), D] 안에 들어가는 가장 작은 D로 배정하도록 바꾸자 9개 모두 배정 단계에서 편차가 0.8σ 이내가 되었고, medium_2 풀이 시간은 2초로 줄었다. 본선에서는 정수계획 배정으로 D를 더 줄인다.</li>
+    <li><b>via 적층 의존도.</b> 예비 해는 같은 XY에 via를 쌓아 한 층을 건너뛰는 경로를 많이 쓴다(large에서 net의 약 1/3). 문제 설명서가 허용하는 형태이지만, 출제 측 판정과 다를 경우에 대비해 적층을 금지한 모드의 해도 함께 준비한다.</li>
+    <li><b>최적성 근거.</b> 기준해 대비 개선만으로는 해가 얼마나 좋은지 알 수 없다. 간격을 무시한 완화 문제로 하한을 계산해 하한 대비 차이를 함께 보고한다.</li>
+  </ul>
+</section>
+
+<!-- ═════════════ Ⅲ. AI 활용 계획 ═════════════ -->
+<section class="page break flow">
+  <h2>Ⅲ. AI 활용 계획</h2>
+
+  <h3>1. 단계별 AI 역할</h3>
+  <table class="compact">
+    <caption>표 Ⅲ-1. AI 활용 위치와 검증 방법</caption>
+    <thead><tr><th style="width:15%">단계</th><th style="width:30%">AI가 하는 일</th><th style="width:27%">결과 검증</th><th>기여 측정</th></tr></thead>
+    <tbody>
+      <tr><td>문제 분석</td><td>문제 설명서와 기준해 데이터를 대조해 해석 쟁점을 찾고 판정 실험을 설계 (표 Ⅰ-3)</td><td>연구자가 판정 실험 결과를 직접 확인하고 채택</td><td>쟁점별 제안 주체와 채택 여부 기록</td></tr>
+      <tr><td>검증기</td><td>서로 다른 LLM 두 개가 문제 설명서만 보고 검증기를 각자 작성. 두 판정이 다른 사례를 자동 추출</td><td>기준해 9개 + 변이 시험. 불일치 사례는 연구자가 판정</td><td>AI만으로 찾은 판정 오류 수</td></tr>
+      <tr><td>배정</td><td>배정안에서 배선 혼잡도를 예측하는 대리 모델(그래프·격자 CNN). 예측 혼잡도를 배정 비용에 더함</td><td>실제 배선 결과와 예측 혼잡도의 상관, 목적함수 변화</td><td>모델 사용 여부만 바꾼 비교 실험</td></tr>
+      <tr><td>배선 휴리스틱</td><td>LLM이 배선 순서·비용 가중치·우회 패턴 코드를 제안하고, 검증기·목적함수로 자동 채점해 상위 후보만 남기는 진화 탐색</td><td>모든 후보를 검증기로 판정. 유효하지 않으면 탈락</td><td>세대별 최고 점수 곡선, 사람이 설계한 기본값과의 차이</td></tr>
+      <tr><td>국소 재최적화</td><td>다시 풀 영역을 고르는 정책을 학습 (Neural LNS)</td><td>같은 시간 예산에서 무작위 선택과 비교</td><td>시간 대비 개선 곡선</td></tr>
+      <tr><td>코드 구현</td><td>AI 코딩 에이전트(Claude Code)가 연구자의 설계 지시에 따라 검증기·배선 엔진·실험 스크립트를 작성</td><td>단위 시험, Python·Rust 구현 결과 일치 시험, 검증기 판정</td><td>커밋 단위로 작성 주체 기록</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. AI 기여 분리 원칙</h3>
+  <ol>
+    <li><b>비교 실험.</b> AI가 들어간 구성 요소마다 끈 것과 켠 것을 같은 인스턴스·시간 예산으로 돌려 목적함수 차이를 표로 제시한다.</li>
+    <li><b>실행 기록.</b> 모든 풀이 실행은 솔버 버전, 설정, 목적함수, 위반 수, 실행 시간을 한 줄씩 자동 기록한다(runs.jsonl). 현재 구현에 이미 들어 있다.</li>
+    <li><b>기여 기록.</b> 아이디어 제안, 코드 작성, 판정, 채택 결정을 항목별로 "연구자 / AI / 공동"으로 나눠 작업 일지에 남긴다. AI 대화 기록은 원문을 보존해 AI 활용보고서의 근거로 쓴다.</li>
+    <li><b>최종 판단은 연구자.</b> 해석 채택, 제출 해 선택, 결과 해석은 연구자가 결정하고 그 근거를 기록한다.</li>
+  </ol>
+
+  <h3>3. 지금까지의 AI 활용 사례</h3>
+  <table class="compact">
+    <caption>표 Ⅲ-2. 사전 준비 기간 AI 활용 내역 (2026. 12.)</caption>
+    <thead><tr><th style="width:26%">작업</th><th>AI 기여</th><th style="width:28%">연구자 기여</th></tr></thead>
+    <tbody>
+      <tr><td>문제 분석·아이디어 도출</td><td>문제 설명서 요약, 아이디어 10종 초안</td><td>방향 설정, 아이디어 선별</td></tr>
+      <tr><td>해석 쟁점 판정</td><td>기준해 기하 분석 스크립트 작성, 쟁점 7건 판정 근거 제시</td><td>판정 결과 검토·채택</td></tr>
+      <tr><td>검증기·배선 엔진</td><td>코드 작성(Python·Rust), 변이 시험 작성</td><td>설계 지시, 결과 확인</td></tr>
+      <tr><td>예비 실험</td><td>실행, 병목 진단(길이 맞춤 목표 추격·배정 편차), 띠 배정 제안·구현</td><td>다음 단계 결정</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═════════════ Ⅳ. 해결 가능성 ═════════════ -->
+<section class="page break flow">
+  <h2>Ⅳ. 해결 가능성</h2>
+
+  <h3>1. 확보한 기반</h3>
+  <table class="compact">
+    <thead><tr><th style="width:24%">항목</th><th>현재 상태</th></tr></thead>
+    <tbody>
+      <tr><td>검증기</td><td>기준해 9개 위반 0, 목적함수·net별 길이·bend가 출제 측 파일과 모두 일치. large 판정 1초 이내</td></tr>
+      <tr><td>풀이기</td><td>공식 입력(yaml·csv)을 읽어 공식 출력 형식(routing_result.json)으로 해를 냄. 9개 전부 유효해 확보</td></tr>
+      <tr><td>실행 속도</td><td>small 1초 이내, medium 2초, large 9~12초 (9개 합 약 37초, 노트북 단일 코어)</td></tr>
+      <tr><td>재현성</td><td>코드 저장소 관리, 결정적 실행, 실행마다 기록 자동 저장. 의존 라이브러리 최소화 (Python 표준 라이브러리 + Rust)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. 목표</h3>
+  <table class="compact">
+    <thead><tr><th style="width:24%">구분</th><th>목표</th></tr></thead>
+    <tbody>
+      <tr><td>최소 요건</td><td>9개 인스턴스 전부 제약 충족</td></tr>
+      <tr><td>정량</td><td>9개 모두 기준해보다 낮은 목적함수, 규모별 평균 30% 이상 감소. 하한 대비 차이 제시</td></tr>
+      <tr><td>AI 기여</td><td>AI 구성 요소별 비교 실험으로 기여분을 수치로 제시</td></tr>
+      <tr><td>정성</td><td>해석 쟁점의 데이터 기반 판정 과정, 층 전환 bend 회피 구조의 분석</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3. 위험과 대응</h3>
+  <table class="compact">
+    <thead><tr><th style="width:26%">위험</th><th style="width:40%">영향</th><th>대응</th></tr></thead>
+    <tbody>
+      <tr><td>출제 측 검증 해석과 차이</td><td>특히 via 적층 허용과 자기 단자 간격 해석이 다르면 유효성 판정이 달라짐</td><td>질의로 확인. 적층 없는 해와 엄격 간격 해를 함께 만들 수 있도록 설정으로 분리</td></tr>
+      <tr><td>σ 그룹 미충족</td><td>배정 띠를 벗어나는 인스턴스에서 길이 맞춤 실패 시 무효</td><td>띠 배정(구현 완료), 정수계획 배정, 그룹 단위 재배선 순서 조정</td></tr>
+      <tr><td>실행 시간</td><td>협상 배선·LNS 반복 시 large에서 수십 분 이상</td><td>현재 large 12초 이내로 여유 있음. 병렬 실행, 슈퍼컴 자원 활용</td></tr>
+      <tr><td>AI 모델 기여 미미</td><td>AI 연구기여도 평가 불리</td><td>LLM 휴리스틱 탐색을 우선 적용(구현 비용이 낮고 효과 측정이 쉬움)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ═════════════ Ⅴ. 추진 일정 ═════════════ -->
+<section class="page break flow">
+  <h2>Ⅴ. 추진 일정</h2>
+  <table class="compact">
+    <caption>표 Ⅴ-1. 단계별 일정</caption>
+    <thead><tr><th style="width:22%">기간</th><th>주요 작업</th><th style="width:26%">산출물</th></tr></thead>
+    <tbody>
+      <tr><td>~ 1. 7.<br>(사전심사 준비)</td><td>검증기 확정, 공식 9개 기초 해, 연구계획서</td><td>연구계획서</td></tr>
+      <tr><td>1. 8. ~ 1. 31.<br>(본선 준비)</td><td>σ 그룹 배정 개선, 9개 유효해 확보, 협상 배선 구현, 하한 계산</td><td>9개 유효해, 하한</td></tr>
+      <tr><td>본선 1주차<br>(2. 1. ~ 2. 8.)</td><td>LLM 휴리스틱 진화 탐색, 혼잡도 예측 모델 학습</td><td>AI 구성 요소 1차 결과</td></tr>
+      <tr><td>본선 2주차<br>(2. 9. ~ 2. 15.)</td><td>국소 재최적화(LNS), 인스턴스별 설정 조정, 비교 실험</td><td>최종 해 후보, 비교 실험 표</td></tr>
+      <tr><td>본선 3주차<br>(2. 16. ~ 2. 22.)</td><td>최종 해 검증, 재현 환경 정리, 보고서 작성</td><td>연구보고서, 코드·실행 환경, AI 활용보고서·실행 기록</td></tr>
+    </tbody>
+  </table>
+
+  <h3>본선 제출물 대응</h3>
+  <table class="compact">
+    <thead><tr><th style="width:30%">제출물 (공고문)</th><th>준비 내용</th></tr></thead>
+    <tbody>
+      <tr><td>① 연구보고서 (풀이 결과, 정량 결과 파일)</td><td>인스턴스별 routing_result.json과 검증 결과, 기준해·하한 대비 표, 해석 쟁점 판정 과정</td></tr>
+      <tr><td>② 활용한 코드·실행 환경</td><td>저장소 전체, 빌드·실행 명령, 실행 환경 파일(Dockerfile), 고정된 난수 시드</td></tr>
+      <tr><td>③ AI 활용보고서·실행 기록</td><td>runs.jsonl, AI 대화 원문, 기여 구분 일지, 비교 실험 결과</td></tr>
+      <tr><td>④ 분야별 추가 자료</td><td>출제 측 안내에 따름</td></tr>
+    </tbody>
+  </table>
+
+  <h3>팀 구성 및 역할</h3>
+  <table class="compact">
+    <thead><tr><th style="width:18%">구분</th><th style="width:20%">성명</th><th>역할</th></tr></thead>
+    <tbody>
+      <tr><td>대표</td><td>____________</td><td>연구 총괄, 해석 판정, 최종 해 선택</td></tr>
+      <tr><td>팀원</td><td>____________</td><td>배정 최적화(정수계획·병목 배정), 하한 계산</td></tr>
+      <tr><td>팀원</td><td>____________</td><td>배선 엔진·협상 배선, 실행 환경</td></tr>
+      <tr><td>팀원</td><td>____________</td><td>AI 구성 요소(혼잡도 예측, LLM 휴리스틱 탐색), 비교 실험</td></tr>
+    </tbody>
+  </table>
+
+  <footer class="end">본 문서는 사전심사 제출용 초안이다. 예비 결과는 2026. 12. 21. 시점 측정값이며, 본선 진출 시 최종 값으로 갱신한다. 대회 홈페이지에 연구계획서 양식이 게재되면 그 양식에 맞춰 재구성한다.</footer>
+</section>
+
+</body>
+</html>
